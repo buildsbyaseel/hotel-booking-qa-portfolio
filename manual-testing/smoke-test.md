@@ -37,14 +37,20 @@ The full checklist with results is in [smoke-test-checklist.csv](smoke-test-chec
 ## Results Summary
 | Total | Passed | Failed | Blocked | Time Taken |
 |---|---|---|---|---|
+| 12 | 12 | 0 | 0 | 40 minutes |
 
 
 
-**Failed/Blocked Checks**
+**Failed/Blocked Checks:** None
 
 ## Decision
-- [ ] ***PASS*** Build is stable. Proceed to detailed testing.
+- [ x ] ***PASS*** Build is stable. Proceed to detailed testing.
 - [ ] ***FAIL*** Critical functions broken. Report blockers before further testing.
 
 ## Notes
-- 
+- The demo environment is shared with other testers and resets to default data roughly every 10 minutes. Other users' bookings and messages are visible in the admin panel.
+- Unique test data (guest name "Milton Fang") was used so results could be found among other users' data. Guest-to-admin checks were run right after the guest actions to avoid false failures from a reset.
+- Room 104 was created for SM-07 and deleted after the check.
+- During the initial survey, existing rooms were accidentally deleted by the tester; they were restored by the environment reset before the smoke test was run.
+- Chrome flagged the demo admin password as found in a data breach. This is expected for public demo credentials and is not an application defect.
+- The site displays dates in DD/MM/YYYY format; the checklist includes the written-out date for clarity.
