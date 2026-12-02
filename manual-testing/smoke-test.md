@@ -1,14 +1,14 @@
-# Smoke Test MD - Shady Meadows B&B
+# Smoke Test - Shady Meadows B&B
 
 | Field | Value |
 |---|---|
 |**Application** | Shady Meadows B&B |            
-|**URL** | |https://automationintesting.online/|
-|**Build/Version** | |v2.2|
-|**Test Date** | 11/30/2026|
-|**Tester** | Aseel Ibrahim|
-|**Environment** | Windows 11, Google Chrome Version 158.0.8127.89 (Official Build) (64-bit)|             
-|**Test Type** | Manual smoke test (build verification) |              
+|**URL** | https://automationintesting.online/|
+|**Build/Version** | v2.2|
+|**Test Date** | 12/01/2026 |
+|**Tester** | Aseel Ibrahim |
+|**Environment** | Windows 11, Google Chrome Version 158.0.8127.89 (Official Build) (64-bit) |
+|**Test Type** | Manual smoke test (build verification) |          
 
 ## Purpose
 Verify that the core guest and admin functions of Shady Meadows B&B (v2.2) work and that the build is stable enough for further testing. Since no requirements or documentation were provided, this smoke test also serves as an initial review of the application and will guide the test plan and test cases.
