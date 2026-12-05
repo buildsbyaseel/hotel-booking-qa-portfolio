@@ -7,9 +7,9 @@
 |---|---|
 | **Charter** | Explore booking dates with boundary testing and invalid inputs, such as past dates and long stays, to discover date validation problems. |
 | **Tester** | Aseel Ibrahim |
-| **Date** | 12/02/2026 |
-| **Duration** | 45 minutes |
-| **Environment** | Windows 11, Google Chrome Version 158.0.8127.89 (Official Build) (64-bit) |
+| **Date** | 12/024/2026 |
+| **Duration** | 35 minutes |
+| **Environment** | Windows 11, Google Chrome 158.0.8127.89 (64-bit) |
 
 ### What I tested
 
@@ -52,8 +52,7 @@
 | F7 | Question | A stay of 1,457 nights (about 4 years) is accepted with no maximum length; Single room total £145,740. Unclear if a limit is intended | Low |
 | F8 | Observation | The number of available rooms changes by date range (1 or 3 rooms shown); the availability rules are unknown | Low |
 
-### Questions
-- (things you're unsure about: is this a bug or intended?)
+
 ### Questions
 - Should past check-in dates be blocked? (F2, F3)
 - Should the system reject a check-out date that's before the check-in date, and show an error? (F1)
@@ -61,8 +60,8 @@
 - Is there a maximum stay length? (F7)
 - Is the reservation page calendar meant to be read-only, or should guests be able to change dates there? (F5)
 - What determines which rooms show as available for a given date range? (F8)
-### Ideas for test cases
-- (anything that should become a formal test case tomorrow)
+
+
 ### Ideas for test cases
 - Check-out date before check-in date is rejected with an error (F1)
 - Past check-in date is rejected (F2)
@@ -75,29 +74,98 @@
 - A very long stay is handled according to any maximum stay limit (F7)
 - Dates can be changed from the reservation page, or the user is told how (F5)
 - The top Book Now button leads users to choose dates before reaching a room (F6)
+
+
 ## Session 2
 
-| Field | Value |                             
+| Field | Value |
 |---|---|
-| **Charter** |  |
+| **Charter** | Explore the reservation form with boundary testing and invalid inputs, such as character limits and bad name, email and phone formats, to discover input validation problems. |
 | **Tester** | Aseel Ibrahim |
-| **Date** | 12/02/2026 |
+| **Date** | 12/04/2026 |
 | **Duration** | 45 minutes |
-| **Environment** | Windows 11, Google Chrome Version 158.0.8127.89 (Official Build) (64-bit) |
+| **Environment** | Windows 11, Google Chrome 158.0.8127.89 (64-bit) |
 
 ### What I tested
-- (each thing you tried, one per line)
+
+**Baseline**
+- Normal booking with a 10-digit US phone (2191233333) → rejected with "size must be between 11 and 21" ([screenshot](screenshots/s2-f1-vague-phone-error.png))
+- Same booking with an 11-digit phone (12191233333) → Booking Confirmed ([screenshot](screenshots/s2-11-digit-phone-accepted.png))
+
+
+**Name format**
+- First name in all caps (MILTON) → accepted (as expected)
+- First and last name both in all caps (MILTON FANG) → accepted (as expected)
+- Numbers in first and last name → accepted, as long as length limits are met
+- First and last name left blank → error "must not be blank" (as expected)
+- Apostrophe in first and last name (O'Brien) → accepted (as expected)
+
+
+**First name length (error says 3–18)**
+- 1 character (M) → rejected with "size must be between 3 and 18" ([screenshot](screenshots/s2-f2-vague-name-length-error.png))
+- 2 characters (MM) → rejected, same message
+- Hyphen in first name (Anne-Marie) → accepted (as expected)
+- 17 characters → accepted; 18 → accepted; 19 → rejected (limit enforced correctly)
+- Changed MM to MIL (3 characters) after the error → "This page couldn't load" ([screenshot](screenshots/s2-f3-page-failed-on-valid-name.png)); MIL entered on a fresh page was accepted
+
+
+**Last name length (error says 3–30)**
+- 1 character (F) → rejected with "size must be between 3 and 30" ([screenshot](screenshots/s2-f4-last-name-length-error.png))
+- 2 characters (Fa) → rejected, same message
+- Changed to Fan (3 characters) after the error → "This page couldn't load" again ([screenshot](screenshots/s2-f3-page-fails-after-error-2.png))
+- Fan (3 characters) on a refreshed page → accepted
+- 29 characters → accepted; 30 → accepted; 31 → rejected (limit enforced correctly)
+- Hyphen in last name (Anne-Marie) → accepted (as expected)
+
+
+**Phone length and format (error says 11–21)**
+- 10 digits → rejected; 11 → accepted; 20 → accepted; 21 → rejected
+- Letters in the phone number → accepted, as long as the length limit is met
+
+
+**Email**
+- mfang@example.com → accepted
+- m@example.com → accepted
+- 2123 → rejected with "must be a well-formed email address"
+- sasa.com → rejected, same message
+- mfang+test@example.com (plus sign) → accepted (as expected)
+- milton.fang@example.com (dot in name) → accepted (as expected)
+- mfang@mail.example.com (subdomain) → accepted (as expected)
+- MFANG@EXAMPLE.COM (uppercase) → accepted (as expected)
+- mfang@@example.com (two @ signs) → rejected with "must be a well-formed email address" (as expected)
 
 ### Findings
+
 | # | Type | Description | Severity |
 |---|---|---|---|
-| F1 | Bug / Question / Observation | | High / Medium / Low |
+| F3 | Bug | After a validation error, correcting the field to a valid value and resubmitting shows "This page couldn't load." Happened twice (first name MM → MIL, last name Fa → Fan); the same values work on a fresh page. One retry did not reproduce it | High |
+| F5 | Bug | Phone field accepts letters, as long as the length limit is met | Medium |
+| F1 | Usability | Phone error "size must be between 11 and 21" doesn't name the field or explain the format; a standard 10-digit US number is rejected with no hint to add a country code | Medium |
+| F2 | Usability | Name length errors ("size must be between 3 and 18") don't say which field they refer to and use technical wording | Medium |
+| F6 | Bug | Phone limit doesn't match its error message: the message says 11–21, but 21 digits is rejected (the real maximum is 20) | Low |
+| F7 | Bug | Numbers are accepted in first and last names | Low |
+| F4 | Question | First name allows 3–18 characters but last name allows 3–30; the 3-character minimum also blocks real short names (e.g. Al, Li, Wu) | Low |
 
 ### Questions
-- (things you're unsure about: is this a bug or intended?)
+- Are the different first and last name limits (3–18 vs 3–30) intentional? (F4)
+- Should short real names (2 characters) be allowed? (F4)
+- What phone formats should be accepted: country code required, spaces, +, dashes? (F1)
+- Should the phone limit be 11–20 or 11–21? The message and the behavior disagree (F6)
 
 ### Ideas for test cases
-- (anything that should become a formal test case tomorrow)
+- Correcting a field after a validation error and resubmitting completes the booking (F3)
+- Phone field rejects letters (F5)
+- Phone boundaries: 10 rejected, 11 accepted, 20 accepted, 21 per spec (F6)
+- First name boundaries: 2 rejected, 3 accepted, 18 accepted, 19 rejected
+- Last name boundaries: 2 rejected, 3 accepted, 30 accepted, 31 rejected
+- Names with apostrophes and hyphens are accepted (O'Brien, Anne-Marie)
+- Names with numbers are rejected (F7)
+- Invalid emails are rejected (no @, nothing after @, no domain dot, spaces)
+- Valid emails are accepted (plus sign, dot in name, subdomain)
+- Error messages name the field they refer to (F1, F2)
+
+### Not covered this session
+- Remaining invalid email formats (missing @, nothing before or after @, no domain dot, spaces)
 
 
 ## Session 3
