@@ -1,7 +1,7 @@
 
 # Exploratory Testing Sessions – Shady Meadows B&B
 
-## Session 1
+## Session 1: Booking Dates
 
 | Field | Value |
 |---|---|
@@ -76,7 +76,7 @@
 - The top Book Now button leads users to choose dates before reaching a room (F6)
 
 
-## Session 2
+## Session 2: Reservation Form Validation
 
 | Field | Value |
 |---|---|
@@ -168,80 +168,97 @@
 - Remaining invalid email formats (missing @, nothing before or after @, no domain dot, spaces)
 
 
-## Session 3
-
+## Session 3: Admin Rooms and Access
+ 
 | Field | Value |
 |---|---|
-| **Charter** |  |
+| **Charter** | Explore admin room management and access control with invalid data and unauthorized actions to discover data-integrity and security problems. |
 | **Tester** | Aseel Ibrahim |
-| **Date** | 12/02/2026 |
+| **Date** | 12/06/2026 |
 | **Duration** | 45 minutes |
-| **Environment** | Windows 11, Google Chrome Version 158.0.8127.89 (Official Build) (64-bit) |
-
+| **Environment** | Windows 11, Google Chrome 158.0.8127.89 (64-bit) |
+ 
 ### What I tested
-- (each thing you tried, one per line)
-
+ 
+**Room number**
+- Duplicate room number (104 created twice) → 
+- Empty room number → 
+- Letters in room number → 
+ 
+**Room price**
+- Price of 0 → 
+- Negative price → 
+- Decimal price (99.99) → 
+- Letters in price → 
+- Very large price → 
+ 
+**Admin access while logged out**
+- /admin/report → 
+- /admin/message → 
+ 
+**Admin changes on the guest side**
+- New room appears on the homepage with the correct price → 
+ 
+**Cleanup**
+- Rooms created during this session were deleted afterward
+ 
 ### Findings
+ 
 | # | Type | Description | Severity |
 |---|---|---|---|
-| F1 | Bug / Question / Observation | | High / Medium / Low |
-
+| F1 | | | |
+ 
 ### Questions
-- (things you're unsure about: is this a bug or intended?)
-
+- 
+ 
 ### Ideas for test cases
-- (anything that should become a formal test case tomorrow)
-
-
-## Session 4
-
+- 
+ 
+---
+ 
+## Session 4: Contact Form Validation
+ 
 | Field | Value |
 |---|---|
-| **Charter** |  |
+| **Charter** | Explore the contact form with boundary testing and invalid inputs, such as character limits, bad email and phone formats, and special characters, to discover input validation problems. |
 | **Tester** | Aseel Ibrahim |
-| **Date** | 12/02/2026 |
+| **Date** | 12/06/2026 |
 | **Duration** | 45 minutes |
-| **Environment** | Windows 11, Google Chrome Version 158.0.8127.89 (Official Build) (64-bit) |
-
+| **Environment** | Windows 11, Google Chrome 158.0.8127.89 (64-bit) |
+ 
 ### What I tested
-- (each thing you tried, one per line)
-
+ 
+**Name**
+- Limits (from error message) → 
+- Boundaries (just below, at, just above) → 
+ 
+**Email**
+- Invalid formats → 
+- Valid formats → 
+ 
+**Phone**
+- Limits and boundaries → 
+- Same rules as the booking form? → 
+ 
+**Subject**
+- Limits and boundaries → 
+ 
+**Message**
+- Limits and boundaries → 
+- HTML in message (`<b>hello</b>`), checked in admin Messages → 
+ 
+**Correcting a field after an error (F3 from Session 2)**
+- Same crash on the contact form? → 
+ 
 ### Findings
+ 
 | # | Type | Description | Severity |
 |---|---|---|---|
-| F1 | Bug / Question / Observation | | High / Medium / Low |
-
+| F1 | | | |
+ 
 ### Questions
-- (things you're unsure about: is this a bug or intended?)
-
+- 
+ 
 ### Ideas for test cases
-- (anything that should become a formal test case tomorrow)
-
-
-
-## Session 5
-
-| Field | Value |
-|---|---|
-| **Charter** |  |
-| **Tester** | Aseel Ibrahim |
-| **Date** | 12/02/2026 |
-| **Duration** | 45 minutes |
-| **Environment** | Windows 11, Google Chrome Version 158.0.8127.89 (Official Build) (64-bit) |
-
-### What I tested
-- (each thing you tried, one per line)
-
-### Findings
-| # | Type | Description | Severity |
-|---|---|---|---|
-| F1 | Bug / Question / Observation | | High / Medium / Low |
-
-### Questions
-- (things you're unsure about: is this a bug or intended?)
-
-### Ideas for test cases
-- (anything that should become a formal test case tomorrow)
-
-
-
+- 
+ 
