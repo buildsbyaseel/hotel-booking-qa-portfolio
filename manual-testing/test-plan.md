@@ -176,17 +176,17 @@ Defects are logged in **Jira** and summarized in [bug-reports.md](bug-reports.md
 ---
  
 ## 9. Schedule
- 
+
 | Activity | Dates | Status |
 |---|---|---|
 | Smoke test | 12/01/2026 | ✅ Complete |
 | Exploratory testing (4 sessions) | 12/04/2026 – 12/08/2026 | ✅ Complete |
 | Test plan | 12/08/2026 | ✅ Complete |
-| Test case design | 12/09/2026 | Planned |
-| Test execution and bug reporting | 12/09/2026 – 12/10/2026 | Planned |
-| RTM and test summary report | 12/10/2026 | Planned |
-| API testing | 12/11/2026 – 12/12/2026 | Planned |
-| UI automation and CI | 12/13/2026 – 12/18/2026 | Planned |
+| Test case design | 12/08/2026 | ✅ Complete |
+| Test execution and bug reporting | 12/11/2026 | ✅ Complete |
+| RTM and test summary report | 12/11/2026 | ✅ Complete |
+| API testing | 12/12/2026 – 12/14/2026 | Planned |
+| UI automation and CI | 12/15/2026 – 12/20/2026 | Planned |
  
 ---
  
