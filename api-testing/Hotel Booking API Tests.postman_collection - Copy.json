@@ -1,0 +1,1387 @@
+{
+  "info": {
+    "_postman_id": "73dae272-82d4-4522-a3e4-66aa9f659ed1",
+    "name": "Hotel Booking API Tests",
+    "description": "API tests for https://automationintesting.online (Restful-Booker-Platform). Run the whole collection in order: TC002 saves the login token, TC017 the booking ID and TC023 the room ID. The site resets every 10 minutes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "27062062",
+    "_collection_link": "https://go.postman.co/collection/27062062-73dae272-82d4-4522-a3e4-66aa9f659ed1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "API-TC001 Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test (\"Status code is 200\", function(){",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test (\"Service is UP Check\", function(){",
+                  "    pm.expect(pm.response.json().status).to.equal(\"UP\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationintesting.online/api/auth/actuator/health",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC002 Valid login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test (\"Status code is 200\", function(){",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test (\"Token cookie is set\", function(){",
+                  "    pm.expect(pm.cookies.has(\"token\")).to.be.true;",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"token\", pm.cookies.get(\"token\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"admin\", \r\n    \"password\": \"password\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC003 Wrong password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Wrong password is rejected\", function(){",
+                  "    pm.response.to.have.status(403);",
+                  "",
+                  "",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"admin\", \r\n    \"password\": \"wrong123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC004 Wrong username",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Wrong username is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"fakeuser\", \r\n    \"password\": \"password\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC005 Empty username and password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Empty login is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"\", \r\n    \"password\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC006 Missing password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Missing password is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"admin\"\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC007 Validate real token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Real token is accepted\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"token\": \"{{token}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/auth/validate",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "validate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC008 Validate fake token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Fake token is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"token\": \"abc123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/auth/validate",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "validate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Message",
+      "item": [
+        {
+          "name": "API-TC009 View all messages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Message list returns 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationintesting.online/api/message/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "message",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC010 View private message logged out",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Private message needs login\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationintesting.online/api/message/1",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "message",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC011 Message not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Missing message returns 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationintesting.online/api/message/99999",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "message",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC012 Unread count",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unread count returns 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Count is a number\", function () {",
+                  "    pm.expect(pm.response.json().count).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationintesting.online/api/message/count",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "message",
+                "count"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC013 Send valid message",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Message is created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"test@example.com\",\r\n  \"phone\": \"01234567890\",\r\n  \"subject\": \"Booking question\",\r\n  \"description\": \"I would like to ask about booking a room.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/message/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "message",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC014 Empty name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Empty name is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"\",\r\n  \"email\": \"test@example.com\",\r\n  \"phone\": \"01234567890\",\r\n  \"subject\": \"Booking question\",\r\n  \"description\": \"I would like to ask about booking a room.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/message/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "message",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC015 Invalid email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid email is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"notanemail\",\r\n  \"phone\": \"01234567890\",\r\n  \"subject\": \"Booking question\",\r\n  \"description\": \"I would like to ask about booking a room.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/message/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "message",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC016 Phone too short",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"10-digit phone is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"test@example.com\",\r\n  \"phone\": \"0123456789\",\r\n  \"subject\": \"Booking question\",\r\n  \"description\": \"I would like to ask about booking a room.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/message/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "message",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Booking",
+      "item": [
+        {
+          "name": "API-TC017 Create valid booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Booking is created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"bookingId\", pm.response.json().bookingid);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomid\": 1,\r\n  \"firstname\": \"Test\",\r\n  \"lastname\": \"User\",\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2027-06-10\",\r\n    \"checkout\": \"2027-06-12\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/booking/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "booking",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC018 Double booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Double booking is rejected\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomid\": 1,\r\n  \"firstname\": \"Test\",\r\n  \"lastname\": \"User\",\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2027-06-10\",\r\n    \"checkout\": \"2027-06-12\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/booking/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "booking",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC019 Checkout before checkin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Backwards dates are rejected\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomid\": 1,\r\n  \"firstname\": \"Test\",\r\n  \"lastname\": \"User\",\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2027-06-20\",\r\n    \"checkout\": \"2027-06-18\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/booking/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "booking",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC020 View bookings logged out",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bookings are hidden when logged out\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://automationintesting.online/api/booking/?roomid=1",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "booking",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "roomid",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC021 View bookings logged in",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bookings are shown when logged in\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://automationintesting.online/api/booking/?roomid=1",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "booking",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "roomid",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC022 Delete booking logged in",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Booking is deleted\", function () {",
+                  "    pm.response.to.have.status(202);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://automationintesting.online/api/booking/{{bookingId}}",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Room",
+      "item": [
+        {
+          "name": "API-TC023 Create room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Room is created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"roomId\", pm.response.json().roomid);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomName\": \"QA-101\",\r\n  \"type\": \"Suite\",\r\n  \"accessible\": true,\r\n  \"image\": \"https://blog.postman.com/wp-content/uploads/2014/07/logo.png\",\r\n  \"description\": \"Test room\",\r\n  \"roomPrice\": 100,\r\n  \"features\": [\"WiFi\", \"Safe\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/room/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "room",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC024 Empty room name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Empty room name is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomName\": \"\",\r\n  \"type\": \"Suite\",\r\n  \"accessible\": true,\r\n  \"image\": \"https://blog.postman.com/wp-content/uploads/2014/07/logo.png\",\r\n  \"description\": \"Test room\",\r\n  \"roomPrice\": 100,\r\n  \"features\": [\"WiFi\", \"Safe\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/room/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "room",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC025 Negative price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Negative price is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomName\": \"QA-101\",\r\n  \"type\": \"Suite\",\r\n  \"accessible\": true,\r\n  \"image\": \"https://blog.postman.com/wp-content/uploads/2014/07/logo.png\",\r\n  \"description\": \"Test room\",\r\n  \"roomPrice\": -50,\r\n  \"features\": [\"WiFi\", \"Safe\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/room/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "room",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC026 Update room price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Room is updated\", function () {",
+                  "    pm.response.to.have.status(202);",
+                  "});",
+                  "",
+                  "pm.test(\"Price is now 150\", function () {",
+                  "    pm.expect(pm.response.json().roomPrice).to.equal(150);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomName\": \"QA-101\",\r\n  \"type\": \"Suite\",\r\n  \"accessible\": true,\r\n  \"image\": \"https://blog.postman.com/wp-content/uploads/2014/07/logo.png\",\r\n  \"description\": \"Test room\",\r\n  \"roomPrice\": 150,\r\n  \"features\": [\"WiFi\", \"Safe\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/room/{{roomId}}",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "room",
+                "{{roomId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC027 Create room logged out",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Create room logged out is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomName\": \"QA-101\",\r\n  \"type\": \"Suite\",\r\n  \"accessible\": true,\r\n  \"image\": \"https://blog.postman.com/wp-content/uploads/2014/07/logo.png\",\r\n  \"description\": \"Test room\",\r\n  \"roomPrice\": 100,\r\n  \"features\": [\"WiFi\", \"Safe\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/room/",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "room",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC028 Update room logged out",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Update room logged out is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomName\": \"QA-101\",\r\n  \"type\": \"Suite\",\r\n  \"accessible\": true,\r\n  \"image\": \"https://blog.postman.com/wp-content/uploads/2014/07/logo.png\",\r\n  \"description\": \"Test room\",\r\n  \"roomPrice\": 200,\r\n  \"features\": [\"WiFi\", \"Safe\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://automationintesting.online/api/room/{{roomId}}",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "room",
+                "{{roomId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC029 Delete room logged out",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Delete room logged out is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://automationintesting.online/api/room/{{roomId}}",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "room",
+                "{{roomId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-TC030 Delete room logged in",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Room is deleted\", function () {",
+                  "    pm.response.to.have.status(202);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://automationintesting.online/api/room/{{roomId}}",
+              "protocol": "https",
+              "host": [
+                "automationintesting",
+                "online"
+              ],
+              "path": [
+                "api",
+                "room",
+                "{{roomId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    },
+    {
+      "key": "roomId",
+      "value": ""
+    }
+  ]
+}
